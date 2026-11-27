@@ -12,7 +12,7 @@ html,body{margin:0}
 body{height:560vh;background:#dfe8dc;color:#111;font-family:"DM Sans",system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ui{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-.tag{position:absolute;top:18px;left:20px;font-size:11px;letter-spacing:.06em;color:#111;text-shadow:0 0 10px rgba(255,255,255,.8)}
+.tag{position:absolute;top:18px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:11px;letter-spacing:.06em;color:#111;text-shadow:0 0 10px rgba(255,255,255,.8)}
 nav{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;pointer-events:auto}
 nav button{border:0;background:var(--cream);color:var(--ink);font:inherit;font-size:12px;padding:8px 15px;border-radius:99px;cursor:pointer}
 nav .x{width:32px;height:32px;padding:0;background:var(--ink);color:var(--cream)}
@@ -38,7 +38,7 @@ nav button:focus-visible{outline:3px solid #f08cae;outline-offset:2px}
  
  <h1 class="head" id="head" style="color: white;">KinHarvest Flight<br>has landed</h1>
  <div class="card" id="card" style="opacity:0"><small>Annoucement Link</small>
-  <p>KinHarvest is now a farm on acres of land and the new estimed brand member of a chamber of commerce.<br><br>Gratitude to the old management suite:</p>
+  <p>KinHarvest is now a farm on acres of land and the new estimed brand member of a chamber of commerce.<br><br>Gratitude to the old management team.</p>
   <ul><li>Maman Charlene</li><li>Maman Ella</li><li>Maman AAAA</li><li>Maman Annie</li></ul><a href="/www.4jc/">Visit the Old Site</a><br /><small>2027 Site Loading...</small></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -164,10 +164,10 @@ function mod(sd,z,k){var g=new THREE.Group();g.position.set(0,0,z);g.scale.x=sd;
  ao(g,2.1,0,3,2.5);if(t===0)mkSofa(g);else if(t===1)mkCred(g);else mkDine(g)}
 
 /* windows and paintings */
-var winT=T(128,128,function(g){var l=g.createLinearGradient(0,0,0,128);l.addColorStop(0,"#8cc2ee");l.addColorStop(.48,"#e6f2fc");l.addColorStop(.5,"#b7d98f");l.addColorStop(1,"#3f8a38");g.fillStyle=l;g.fillRect(0,0,128,128);for(var q=0;q<200;q++){g.fillStyle=Math.random()<.5?"rgba(255,255,255,.08)":"rgba(0,50,0,.12)";g.fillRect(Math.random()*128,66+Math.random()*60,1+Math.random()*2,2+Math.random()*6)}});
+var winMat=new THREE.ShaderMaterial({uniforms:{uT:{value:0}},vertexShader:"varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}",fragmentShader:"uniform float uT;varying vec3 vW;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}float fb(vec2 p){float a=.5,s=0.;for(int k=0;k<5;k++){s+=a*n(p);p=p*2.03+vec2(17.,9.);a*=.5;}return s;}void main(){vec3 d=normalize(vW-cameraPosition);vec3 hz=vec3(.86,.93,.99),tp=vec3(.28,.56,.9),col;if(d.y>=0.){col=mix(hz,tp,smoothstep(0.,.55,d.y));}else{float t=60./(-d.y);vec2 p=(vW.xz+d.xz*t)*.05+vec2(0.,uT*.08);float c=fb(p);float cv=smoothstep(.42,.68,c);vec3 base=mix(vec3(.35,.55,.8),vec3(1.),cv);base*=mix(.82,1.,fb(p*2.+3.));col=mix(hz,base,smoothstep(0.,.3,-d.y));}gl_FragColor=vec4(col,1.);}"});
 function win(sd,z){var wg=new THREE.Group();wg.position.set(sd*3.0,1.6,z);wg.lookAt(0,1.2,z);
  var pt=new THREE.Mesh(new THREE.CircleGeometry(.62,40),M("#f7f5f0",{roughness:1}));pt.scale.set(1,1.4,1);pt.position.z=-.01;
- var gl=new THREE.Mesh(new THREE.CircleGeometry(.43,40),new THREE.MeshBasicMaterial({map:winT,fog:false}));gl.scale.set(1,1.4,1);
+ var gl=new THREE.Mesh(new THREE.CircleGeometry(.43,40),winMat);gl.scale.set(1,1.4,1);
  var rm=new THREE.Mesh(new THREE.RingGeometry(.43,.5,40),wood);rm.scale.set(1,1.4,1);rm.position.z=.005;
  var gw=new THREE.Mesh(new THREE.PlaneGeometry(1.9,2.7),new THREE.MeshBasicMaterial({map:blobT,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));gw.position.z=.02;
  wg.add(pt,gl,rm,gw);sc.add(wg)}
@@ -200,7 +200,7 @@ function tick(){
  document.getElementById("head").style.opacity=1-ss(.05,.16,cp);
  document.getElementById("card").style.opacity=ss(.9,.97,cp);
  
- r.render(sc,cam);
+ winMat.uniforms.uT.value=performance.now()/1000;r.render(sc,cam);
 }
 tick();
 
