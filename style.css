@@ -47,11 +47,11 @@ html, body { background-color: #eee; }
 /*** FONTS ***/
 @font-face {
 				font-family: "Kitahara";
-				src: url("KitaharaBrushScriptDemo.ttf") format("truetype");
+				src: url("/KitaharaBrushScriptDemo.ttf") format("truetype");
 }
 @font-face {
 				font-family: "BRUSHSCI";
-				src: url("BRUSHSCI.ttf") format("truetype");
+				src: url("/BRUSHSCI.ttf") format("truetype");
 }
 
 * { font-family: sans-serif; }
